@@ -258,7 +258,7 @@
     "venue": "Private Event",
     "city": "",
     "comments": "",
-    "visible": "TRUE",
+    "visible": "FALSE",
     "address": "",
     "map": "",
     "website": ""
@@ -555,7 +555,7 @@
     "venue": "Goodnight Johnny's",
     "city": "Burlington, MA",
     "comments": "Hosting Open Mic — 5-8 PM",
-    "visible": "TRUE",
+    "visible": "FALSE",
     "address": "154 Cambridge St, Burlington, MA 01803",
     "map": "",
     "website": ""
@@ -626,4 +626,120 @@
     "map": "https://www.google.com/maps/place/Manchester+Harley-Davidson/data=!4m2!3m1!1s0x0:0x20154b5813218881?sa=X&ved=1t:2428&ictx=111",
     "website": ""
   }
+
+
+  ,
+  {
+    "displayDate": "11/30/2026",
+    "time": "6-9PM",
+    "venue": "Stir Martini Bar",
+    "city": "Westford, MA",
+    "comments": "",
+    "visible": "TRUE",
+    "address": "137 Littleton Rd, Westford, MA 01886",
+    "map": "https://share.google/wmb7EEviCaefP2sfp",
+    "website": ""
+  },
+  {
+    "displayDate": "12/8/2026",
+    "time": "6-9PM",
+    "venue": "Stir Martini Bar",
+    "city": "Westford, MA",
+    "comments": "",
+    "visible": "TRUE",
+    "address": "137 Littleton Rd, Westford, MA 01886",
+    "map": "https://share.google/wmb7EEviCaefP2sfp",
+    "website": ""
+  },
+
+  {
+    "displayDate": "2/26/2027",
+    "time": "6-9PM",
+    "venue": "Dirigible Brewing Company",
+    "city": "Littleton, MA",
+    "comments": "",
+    "visible": "TRUE",
+    "address": "24 Porter Rd, Littleton, MA 01460",
+    "map": "https://maps.app.goo.gl/HexHg7eCCWXNub117",
+    "website": "https://dirigiblebrewing.com/"
+  },
+  {
+    "displayDate": "4/16/2027",
+    "time": "6-9PM",
+    "venue": "Dirigible Brewing Company",
+    "city": "Littleton, MA",
+    "comments": "Free show original and covers with special guests!",
+    "visible": "TRUE",
+    "address": "24 Porter Rd, Littleton, MA 01460",
+    "map": "https://maps.app.goo.gl/HexHg7eCCWXNub117",
+    "website": "https://dirigiblebrewing.com/"
+  },
+  {
+    "displayDate": "6/11/2027",
+    "time": "6-9PM",
+    "venue": "Dirigible Brewing Company",
+    "city": "Littleton, MA",
+    "comments": "Free show original and covers with special guests!",
+    "visible": "TRUE",
+    "address": "24 Porter Rd, Littleton, MA 01460",
+    "map": "https://maps.app.goo.gl/HexHg7eCCWXNub117",
+    "website": "https://dirigiblebrewing.com/"
+  },
+  {
+    "displayDate": "8/6/2027",
+    "time": "6-9PM",
+    "venue": "Dirigible Brewing Company",
+    "city": "Littleton, MA",
+    "comments": "Free show original and covers with special guests!",
+    "visible": "TRUE",
+    "address": "24 Porter Rd, Littleton, MA 01460",
+    "map": "https://maps.app.goo.gl/HexHg7eCCWXNub117",
+    "website": "https://dirigiblebrewing.com/"
+  },
+  {
+    "displayDate": "10/21/2027",
+    "time": "6-9PM",
+    "venue": "Dirigible Brewing Company",
+    "city": "Littleton, MA",
+    "comments": "Free show original and covers with special guests!",
+    "visible": "TRUE",
+    "address": "24 Porter Rd, Littleton, MA 01460",
+    "map": "https://maps.app.goo.gl/HexHg7eCCWXNub117",
+    "website": "https://dirigiblebrewing.com/"
+  },
+  {
+    "displayDate": "11/26/2027",
+    "time": "6-9PM",
+    "venue": "Dirigible Brewing Company",
+    "city": "Littleton, MA",
+    "comments": "Free show original and covers with special guests!",
+    "visible": "TRUE",
+    "address": "24 Porter Rd, Littleton, MA 01460",
+    "map": "https://maps.app.goo.gl/HexHg7eCCWXNub117",
+    "website": "https://dirigiblebrewing.com/"
+  },
+  {
+    "displayDate": "1/7/2027",
+    "time": "6-9PM",
+    "venue": "Dirigible Brewing Company",
+    "city": "Littleton, MA",
+    "comments": "Free show original and covers with special guests!",
+    "visible": "TRUE",
+    "address": "24 Porter Rd, Littleton, MA 01460",
+    "map": "https://maps.app.goo.gl/HexHg7eCCWXNub117",
+    "website": "https://dirigiblebrewing.com/"
+  }
+,
+  {
+    "displayDate": "2/25/2027",
+    "time": "8:00 PM",
+    "venue": "GoodNight Johnny's",
+    "city": "Burlington, MA",
+    "comments": "Appearing with the Locals! Free!!!",
+    "visible": "TRUE",
+    "address": "154 Cambridge St, Burlington, MA 01803",
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
+  }
+
 ]
