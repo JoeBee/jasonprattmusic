@@ -1,5 +1,8 @@
 [
-  "1. Aint No Doubt About It.mp3",
+  {
+    "file": "1. Aint No Doubt About It.mp3",
+    "title": "1. Ain't No Doubt About It"
+  },
   "2. Find Your Way.mp3",
   "3. Crash In Slow Motion.mp3",
   "4. For Better Or Worse.mp3",
@@ -12,5 +15,8 @@
   "11. Hard Times.mp3",
   "12. Whiskey Blues.mp3",
   "13. Settle Down.mp3",
-  "14. GoodNight, Baby.mp3"
+  {
+    "file": "14. GoodNight, Baby.mp3",
+    "title": "14. Goodnight, Baby"
+  }
 ]

@@ -16,11 +16,13 @@ data/
   links.json        YouTube performance videos
   audio-files.json  MP3 filenames for the audio list
 assets/
-  top-banner.png    Header artwork
-  cover-art-1.png   Audio section cover art
+  top-banner.jpg    Optimized header artwork (PNG original kept in assets/)
+  cover-art-1.jpg   Optimized audio section cover art (PNG original kept in assets/)
   audio-files/      Hosted MP3 samples
 CNAME               Custom domain for GitHub Pages
 favicon.svg
+manifest.webmanifest  PWA web app manifest
+sw.js                 Service worker for offline shell & data caching
 ```
 
 ## Local preview
@@ -62,7 +64,7 @@ Array of `{ "url": "<YouTube URL>", "comments": "<label>" }`.
 
 ### `data/audio-files.json`
 
-Array of MP3 filenames as they appear in `assets/audio-files/`.
+Array of MP3 filenames as they appear in `assets/audio-files/` (or `{ "file": "<filename>", "title": "<display title>" }` objects to override the displayed track label).
 
 ## Deployment
 

@@ -75,8 +75,6 @@
       openCollapsiblePanel("audio-samples-toggle", "audio-samples-panel");
     } else if (fragment === "tour") {
       openCollapsiblePanel("tour-toggle", "tour-panel");
-    } else if (fragment === "contact" || fragment === "main-content") {
-      collapseAllMainAccordions();
     }
   }
 
@@ -196,7 +194,11 @@
       })
       .map(function (show) {
         const city = String(show.city || "").trim();
-        const locality = city.replace(/,?\s*MA$/i, "").trim();
+        const stateMatch = city.match(/,?\s+([A-Z]{2})$/i);
+        const addressRegion = stateMatch ? stateMatch[1].toUpperCase() : "MA";
+        const locality = stateMatch
+          ? city.slice(0, stateMatch.index).replace(/,\s*$/, "").trim()
+          : city;
         const location = {
           "@type": "Place",
           name: show.venue || "Venue TBA",
@@ -204,7 +206,7 @@
         const address = {
           "@type": "PostalAddress",
           addressCountry: "US",
-          addressRegion: "MA",
+          addressRegion: addressRegion,
         };
         if (locality) {
           address.addressLocality = locality;
@@ -770,15 +772,23 @@
     sync();
   })();
 
-  /** Audio sample list (data/audio-files.json); in-page play with dancing notes to the right when playing. */
+  /** Audio sample list (data/audio-files.json); in-page play with progress bar, paused state, and dancing notes. */
   (function initAudioSamples() {
     const listEl = document.getElementById("audio-list");
     const errEl = document.getElementById("audio-list-err");
+    const playerBar = document.getElementById("audio-player-bar");
+    const playerToggle = document.getElementById("audio-player-toggle");
+    const playerTitle = document.getElementById("audio-player-title");
+    const playerTime = document.getElementById("audio-player-time");
+    const playerSeek = document.getElementById("audio-player-seek");
     if (!listEl) return;
 
     const player = new Audio();
     player.preload = "metadata";
     let activeBtn = null;
+    let activeTrackTitle = "";
+    let playRequestId = 0;
+    let isSeeking = false;
 
     function srcForFile(filename) {
       return "assets/audio-files/" + encodeURIComponent(filename);
@@ -789,6 +799,13 @@
         .replace(/\.mp3$/i, "")
         .replace(/_/g, " ")
         .trim();
+    }
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return mins + ":" + String(secs).padStart(2, "0");
     }
 
     /** Splits "Artist - Title" for two-line display; otherwise single line. */
@@ -804,30 +821,180 @@
       return { single: stripped };
     }
 
+    function setButtonIcon(btn, symbol) {
+      if (!btn) return;
+      const icon = btn.querySelector(".audio-list__state-icon");
+      if (icon) icon.textContent = symbol;
+    }
+
     function clearButtonPlayingState(btn) {
       if (!btn) return;
-      btn.classList.remove("is-playing");
+      btn.classList.remove("is-playing", "is-paused");
       btn.setAttribute("aria-pressed", "false");
+      const labelTitle = btn.getAttribute("data-title") || "";
+      if (labelTitle) btn.setAttribute("aria-label", "Play " + labelTitle);
+      setButtonIcon(btn, "\u25b6");
     }
 
     function setButtonPlayingState(btn) {
+      if (!btn) return;
+      btn.classList.remove("is-paused");
       btn.classList.add("is-playing");
       btn.setAttribute("aria-pressed", "true");
+      const labelTitle = btn.getAttribute("data-title") || "";
+      if (labelTitle) btn.setAttribute("aria-label", "Pause " + labelTitle);
+      setButtonIcon(btn, "\u275a\u275a");
+    }
+
+    function setButtonPausedState(btn) {
+      if (!btn) return;
+      btn.classList.remove("is-playing");
+      btn.classList.add("is-paused");
+      btn.setAttribute("aria-pressed", "false");
+      const labelTitle = btn.getAttribute("data-title") || "";
+      if (labelTitle) btn.setAttribute("aria-label", "Resume " + labelTitle);
+      setButtonIcon(btn, "\u25b6");
+    }
+
+    function syncPlayerBar() {
+      if (!playerBar) return;
+      if (!activeBtn) {
+        playerBar.setAttribute("hidden", "");
+        return;
+      }
+      playerBar.removeAttribute("hidden");
+      if (playerTitle) playerTitle.textContent = activeTrackTitle;
+      const playing = !player.paused && !player.ended;
+      if (playerToggle) {
+        playerToggle.innerHTML = playing ? '<span aria-hidden="true">\u275a\u275a</span>' : '<span aria-hidden="true">\u25b6</span>';
+        playerToggle.setAttribute("aria-label", (playing ? "Pause " : "Play ") + activeTrackTitle);
+      }
+      const dur = Number.isFinite(player.duration) ? player.duration : 0;
+      const cur = Number.isFinite(player.currentTime) ? player.currentTime : 0;
+      if (playerTime) {
+        playerTime.textContent = formatTime(cur) + " / " + formatTime(dur);
+      }
+      if (playerSeek && !isSeeking) {
+        playerSeek.value = dur > 0 ? String((cur / dur) * 100) : "0";
+      }
+    }
+
+    function pauseActiveTrack() {
+      playRequestId += 1;
+      player.pause();
+      if (activeBtn) {
+        setButtonPausedState(activeBtn);
+      }
+      syncPlayerBar();
+    }
+
+    function playTrackForButton(btn, filename, displayTitle) {
+      if (errEl) {
+        errEl.hidden = true;
+        errEl.textContent = "";
+      }
+      const want = resolveUrl(srcForFile(filename));
+      if (activeBtn === btn) {
+        if (player.paused) {
+          liveVideosStopPlayback();
+          const reqId = ++playRequestId;
+          player
+            .play()
+            .then(function () {
+              if (reqId !== playRequestId || activeBtn !== btn) return;
+              setButtonPlayingState(btn);
+              syncPlayerBar();
+            })
+            .catch(function () {
+              if (reqId !== playRequestId) return;
+              if (errEl) {
+                errEl.hidden = false;
+                errEl.textContent = "Could not play this track.";
+              }
+            });
+        } else {
+          pauseActiveTrack();
+        }
+        return;
+      }
+      liveVideosStopPlayback();
+      clearButtonPlayingState(activeBtn);
+      activeBtn = btn;
+      activeTrackTitle = displayTitle;
+      const reqId = ++playRequestId;
+      if (player.src !== want) {
+        player.src = want;
+      }
+      syncPlayerBar();
+      player
+        .play()
+        .then(function () {
+          if (reqId !== playRequestId || activeBtn !== btn) return;
+          setButtonPlayingState(btn);
+          syncPlayerBar();
+        })
+        .catch(function () {
+          if (reqId !== playRequestId) return;
+          if (errEl) {
+            errEl.hidden = false;
+            errEl.textContent = "Could not play this track.";
+          }
+          clearButtonPlayingState(btn);
+          activeBtn = null;
+          activeTrackTitle = "";
+          syncPlayerBar();
+          try {
+            player.removeAttribute("src");
+          } catch (_) { }
+        });
     }
 
     audioSamplesStopPlayback = function () {
-      player.pause();
-      clearButtonPlayingState(activeBtn);
+      pauseActiveTrack();
     };
 
     function resolveUrl(path) {
       return new URL(path, window.location.href).href;
     }
 
+    player.addEventListener("timeupdate", syncPlayerBar);
+    player.addEventListener("loadedmetadata", syncPlayerBar);
     player.addEventListener("ended", function () {
       clearButtonPlayingState(activeBtn);
       activeBtn = null;
+      activeTrackTitle = "";
+      syncPlayerBar();
     });
+
+    if (playerToggle) {
+      playerToggle.addEventListener("click", function () {
+        if (!activeBtn) return;
+        const filename = activeBtn.getAttribute("data-filename") || "";
+        playTrackForButton(activeBtn, filename, activeTrackTitle);
+      });
+    }
+
+    if (playerSeek) {
+      playerSeek.addEventListener("pointerdown", function () {
+        isSeeking = true;
+      });
+      playerSeek.addEventListener("input", function () {
+        isSeeking = true;
+        const dur = Number.isFinite(player.duration) ? player.duration : 0;
+        if (dur > 0 && playerTime) {
+          const target = (parseFloat(playerSeek.value) / 100) * dur;
+          playerTime.textContent = formatTime(target) + " / " + formatTime(dur);
+        }
+      });
+      playerSeek.addEventListener("change", function () {
+        const dur = Number.isFinite(player.duration) ? player.duration : 0;
+        if (dur > 0) {
+          player.currentTime = (parseFloat(playerSeek.value) / 100) * dur;
+        }
+        isSeeking = false;
+        syncPlayerBar();
+      });
+    }
 
     async function load() {
       if (errEl) {
@@ -841,25 +1008,40 @@
             '<li class="audio-list__item audio-list__item--message" role="presentation"><p class="body-text audio-list__empty-text">No audio files listed.</p></li>';
           return;
         }
-        const files = raw
-          .filter(function (filename) {
-            return typeof filename === "string" && filename.trim();
+        const tracks = raw
+          .map(function (entry) {
+            if (typeof entry === "string" && entry.trim()) {
+              const filename = entry.trim();
+              return { file: filename, title: titleFromFilename(filename) };
+            }
+            if (entry && typeof entry === "object" && typeof entry.file === "string" && entry.file.trim()) {
+              const filename = entry.file.trim();
+              const customTitle = typeof entry.title === "string" && entry.title.trim() ? entry.title.trim() : titleFromFilename(filename);
+              return { file: filename, title: customTitle };
+            }
+            return null;
           })
-          .map(function (f) {
-            return f.trim();
-          });
+          .filter(Boolean);
         listEl.innerHTML = "";
-        files.forEach(function (name) {
+        tracks.forEach(function (track) {
+          const name = track.file;
+          const displayTitle = track.title;
           const li = document.createElement("li");
           li.className = "audio-list__item";
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "audio-list__btn";
-          const displayTitle = titleFromFilename(name);
           const meta = parseTrackFromStripped(displayTitle);
           btn.setAttribute("data-filename", name);
+          btn.setAttribute("data-title", displayTitle);
           btn.setAttribute("aria-label", "Play " + displayTitle);
           btn.setAttribute("aria-pressed", "false");
+
+          const stateIcon = document.createElement("span");
+          stateIcon.className = "audio-list__state-icon";
+          stateIcon.setAttribute("aria-hidden", "true");
+          stateIcon.textContent = "\u25b6";
+
           const textBlock = document.createElement("span");
           textBlock.className = "audio-list__text-block";
           if (meta.title && meta.artist) {
@@ -886,56 +1068,11 @@
             c.textContent = ch;
             dance.appendChild(c);
           });
+          btn.appendChild(stateIcon);
           btn.appendChild(textBlock);
           btn.appendChild(dance);
           btn.addEventListener("click", function () {
-            if (errEl) {
-              errEl.hidden = true;
-              errEl.textContent = "";
-            }
-            const want = resolveUrl(srcForFile(name));
-            if (activeBtn === btn) {
-              if (player.paused) {
-                liveVideosStopPlayback();
-                player
-                  .play()
-                  .then(function () {
-                    setButtonPlayingState(btn);
-                  })
-                  .catch(function () {
-                    if (errEl) {
-                      errEl.hidden = false;
-                      errEl.textContent = "Could not play this track.";
-                    }
-                  });
-              } else {
-                player.pause();
-                clearButtonPlayingState(btn);
-              }
-              return;
-            }
-            liveVideosStopPlayback();
-            clearButtonPlayingState(activeBtn);
-            activeBtn = btn;
-            if (player.src !== want) {
-              player.src = want;
-            }
-            player
-              .play()
-              .then(function () {
-                setButtonPlayingState(btn);
-              })
-              .catch(function () {
-                if (errEl) {
-                  errEl.hidden = false;
-                  errEl.textContent = "Could not play this track.";
-                }
-                clearButtonPlayingState(btn);
-                activeBtn = null;
-                try {
-                  player.removeAttribute("src");
-                } catch (_) { }
-              });
+            playTrackForButton(btn, name, displayTitle);
           });
           li.appendChild(btn);
           listEl.appendChild(li);
@@ -959,8 +1096,7 @@
       mainAccordionClose["audio-samples"] = function () {
         if (btn.getAttribute("aria-expanded") !== "true") return;
         btn.setAttribute("aria-expanded", "false");
-        player.pause();
-        clearButtonPlayingState(activeBtn);
+        pauseActiveTrack();
         panel.setAttribute("hidden", "");
       };
 
@@ -969,8 +1105,7 @@
         if (open) {
           panel.removeAttribute("hidden");
         } else {
-          player.pause();
-          clearButtonPlayingState(activeBtn);
+          pauseActiveTrack();
           panel.setAttribute("hidden", "");
         }
       }
@@ -1073,5 +1208,18 @@
     window.addEventListener("scroll", scheduleHeroParallax, { passive: true });
     window.addEventListener("resize", updateHeroParallax, { passive: true });
     updateHeroParallax();
+  }
+
+  if (
+    "serviceWorker" in navigator &&
+    (window.location.protocol === "https:" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1")
+  ) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {
+        /* ignore registration failures in unsupported contexts */
+      });
+    });
   }
 })();

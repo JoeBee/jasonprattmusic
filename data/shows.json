@@ -103,7 +103,7 @@
     "time": "5-8 PM",
     "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic &mdash; 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
     "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
@@ -125,7 +125,7 @@
     "time": "5-8 PM",
     "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic &mdash; 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
     "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
@@ -169,7 +169,7 @@
     "time": "5-8 PM",
     "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic &mdash; 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
     "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
@@ -202,7 +202,7 @@
     "time": "5-8 PM",
     "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic &mdash; 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
     "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
@@ -224,7 +224,7 @@
     "time": "5-8 PM",
     "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic &mdash; 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
     "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
@@ -246,7 +246,7 @@
     "time": "8-11 PM",
     "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Appearing with The Locals &mdash; 8PM FREE!",
+    "comments": "Appearing with The Locals — Free!",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
     "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
@@ -279,7 +279,7 @@
     "time": "5-8 PM",
     "venue": "Manchester Harley Davidson",
     "city": "Manchester, NH",
-    "comments": "Solo Acoustic Rock Set 5-8 PM",
+    "comments": "Solo Acoustic Rock Set",
     "visible": "TRUE",
     "address": "1000 Hooksett Rd, Manchester, NH 03104",
     "map": "https://www.google.com/maps/place/Manchester+Harley-Davidson/data=!4m2!3m1!1s0x0:0x20154b5813218881?sa=X&ved=1t:2428&ictx=111",
@@ -375,201 +375,201 @@
   },
   {
     "displayDate": "9/30/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
     "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
-    "website": ""
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "9/9/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "9/16/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "9/23/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "10/7/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "10/14/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "10/21/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "10/28/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "11/4/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "FALSE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "11/11/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "TRUE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "11/18/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "FALSE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "11/25/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "FALSE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "12/2/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "FALSE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "12/9/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "FALSE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "12/16/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "FALSE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "12/23/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "FALSE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "12/30/2026",
-    "time": "5-8 PM ",
-    "venue": "Goodnight Johnny's",
+    "time": "5-8 PM",
+    "venue": "GoodNight Johnny's",
     "city": "Burlington, MA",
-    "comments": "Hosting Open Mic — 5-8 PM",
+    "comments": "Hosting Open Mic",
     "visible": "FALSE",
     "address": "154 Cambridge St, Burlington, MA 01803",
-    "map": "",
-    "website": ""
+    "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
+    "website": "https://www.goodnightjohnnys.com/"
   },
   {
     "displayDate": "9/20/2026",
     "time": "2-5 PM",
-    "venue": "Post 1917",
+    "venue": "Post 1917 Reading",
     "city": "Reading, MA",
     "comments": "",
     "visible": "TRUE",
     "address": "136 Haven St, Reading, MA 01867",
     "map": "https://www.google.com/maps/place/Post+1917+Reading/data=!4m2!3m1!1s0x89e30b11eb9e5f0d:0x8bc40f0d0b32b88f?sa=X&ved=1t:242&ictx=111",
-    "website": ""
+    "website": "https://post1917.com/"
   },
   {
     "displayDate": "9/21/2026",
@@ -580,7 +580,7 @@
     "visible": "TRUE",
     "address": "137 Littleton Rd, Westford, MA 01886",
     "map": "https://share.google/wmb7EEviCaefP2sfp",
-    "website": ""
+    "website": "https://stirwestford.com/"
   },
   {
     "displayDate": "9/28/2026",
@@ -591,7 +591,7 @@
     "visible": "TRUE",
     "address": "137 Littleton Rd, Westford, MA 01886",
     "map": "https://share.google/wmb7EEviCaefP2sfp",
-    "website": ""
+    "website": "https://stirwestford.com/"
   },
   {
     "displayDate": "10/19/2026",
@@ -602,33 +602,30 @@
     "visible": "TRUE",
     "address": "137 Littleton Rd, Westford, MA 01886",
     "map": "https://share.google/wmb7EEviCaefP2sfp",
-    "website": ""
+    "website": "https://stirwestford.com/"
   },
   {
     "displayDate": "11/8/2026",
     "time": "11-2PM",
-    "venue": "chester Harley Davidsion",
-    "city": "Hooksett, NH",
+    "venue": "Manchester Harley Davidson",
+    "city": "Manchester, NH",
     "comments": "Solo Acoustic Rock",
     "visible": "TRUE",
     "address": "1000 Hooksett Rd, Manchester, NH 03104",
     "map": "https://www.google.com/maps/place/Manchester+Harley-Davidson/data=!4m2!3m1!1s0x0:0x20154b5813218881?sa=X&ved=1t:2428&ictx=111",
-    "website": ""
+    "website": "https://www.manchesterharley.com/"
   },
   {
     "displayDate": "11/28/2026",
     "time": "5-8 PM",
-    "venue": "chester Harley Davidsion",
-    "city": "Hooksett, NH",
+    "venue": "Manchester Harley Davidson",
+    "city": "Manchester, NH",
     "comments": "Solo Acoustic Rock",
     "visible": "TRUE",
     "address": "1000 Hooksett Rd, Manchester, NH 03104",
     "map": "https://www.google.com/maps/place/Manchester+Harley-Davidson/data=!4m2!3m1!1s0x0:0x20154b5813218881?sa=X&ved=1t:2428&ictx=111",
-    "website": ""
-  }
-
-
-  ,
+    "website": "https://www.manchesterharley.com/"
+  },
   {
     "displayDate": "11/30/2026",
     "time": "6-9PM",
@@ -638,7 +635,7 @@
     "visible": "TRUE",
     "address": "137 Littleton Rd, Westford, MA 01886",
     "map": "https://share.google/wmb7EEviCaefP2sfp",
-    "website": ""
+    "website": "https://stirwestford.com/"
   },
   {
     "displayDate": "12/8/2026",
@@ -649,9 +646,8 @@
     "visible": "TRUE",
     "address": "137 Littleton Rd, Westford, MA 01886",
     "map": "https://share.google/wmb7EEviCaefP2sfp",
-    "website": ""
+    "website": "https://stirwestford.com/"
   },
-
   {
     "displayDate": "2/26/2027",
     "time": "6-9PM",
@@ -728,8 +724,7 @@
     "address": "24 Porter Rd, Littleton, MA 01460",
     "map": "https://maps.app.goo.gl/HexHg7eCCWXNub117",
     "website": "https://dirigiblebrewing.com/"
-  }
-,
+  },
   {
     "displayDate": "2/25/2027",
     "time": "8:00 PM",
@@ -741,5 +736,4 @@
     "map": "https://www.google.com/maps/place/Goodnight+Johnny's+American+Music+Bar/data=!4m2!3m1!1s0x0:0x197d9862ebd240d5?sa=X&ved=1t:2428&ictx=111",
     "website": "https://www.goodnightjohnnys.com/"
   }
-
 ]

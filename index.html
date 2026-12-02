@@ -20,15 +20,20 @@
   <meta property="og:title" content="Jason Pratt | Live Musician — Boston &amp; Westford, MA" />
   <meta property="og:description"
     content="Acoustic live music in the greater Boston and Westford area. Upcoming Massachusetts dates, audio samples, and booking." />
-  <meta property="og:image" content="https://jasonprattmusic.com/assets/top-banner.png" />
+  <meta property="og:image" content="https://jasonprattmusic.com/assets/top-banner.jpg" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Jason Pratt | Live Musician — Boston &amp; Westford, MA" />
   <meta name="twitter:description"
     content="Acoustic live music in the greater Boston and Westford area. Shows, samples, and booking." />
-  <meta name="twitter:image" content="https://jasonprattmusic.com/assets/top-banner.png" />
+  <meta name="twitter:image" content="https://jasonprattmusic.com/assets/top-banner.jpg" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preload" href="assets/top-banner.png" as="image" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="Jason Pratt" />
+  <link rel="preload" href="assets/top-banner.jpg" as="image" type="image/jpeg" />
   <link rel="stylesheet" href="css/site.css" />
 </head>
 
@@ -80,7 +85,8 @@
 
     <div class="page-hero">
       <picture>
-        <img class="page-hero__img" src="assets/top-banner.png" width="2400" height="900"
+        <source srcset="assets/top-banner.jpg" type="image/jpeg" />
+        <img class="page-hero__img" src="assets/top-banner.jpg" width="2400" height="900"
           alt="Jason Pratt Music header artwork" decoding="async" fetchpriority="high" />
       </picture>
     </div>
@@ -107,7 +113,7 @@
               <span class="headline-caps__icon" aria-hidden="true">▼</span>
             </button>
           </h2>
-          <div class="tour-dates__panel" id="tour-panel" role="region" aria-labelledby="tour" aria-live="polite">
+          <div class="tour-dates__panel" id="tour-panel">
             <div class="band-section band-section--light tour-dates__body">
               <ul class="show-list" id="show-list" aria-live="polite"></ul>
             </div>
@@ -122,7 +128,7 @@
               <span class="headline-caps__icon" aria-hidden="true">▼</span>
             </button>
           </h2>
-          <div class="video-layout" id="video-links" role="region" aria-labelledby="live" aria-live="polite">
+          <div class="video-layout" id="video-links" aria-live="polite">
             <div class="expand-panel-row expand-panel-row--thumb-left">
               <div class="expand-panel-row__content">
                 <div class="video-focus" id="video-focus" hidden></div>
@@ -140,20 +146,34 @@
               <span class="headline-caps__icon" aria-hidden="true">▼</span>
             </button>
           </h2>
-          <div class="audio-samples__panel" id="audio-samples-panel" role="region" aria-labelledby="audio-samples"
-            aria-live="polite">
+          <div class="audio-samples__panel" id="audio-samples-panel">
             <p class="body-text audio-list__intro">
               <span class="audio-list__intro--click">Click a track to play</span>
               <span class="audio-list__intro--tap">Tap a track to play</span>
             </p>
             <div class="expand-panel-row expand-panel-row--thumb-right">
               <div class="expand-panel-row__content">
+                <div class="audio-player-bar" id="audio-player-bar" hidden>
+                  <button type="button" class="audio-player-bar__toggle" id="audio-player-toggle" aria-label="Play or pause">
+                    <span aria-hidden="true">❚❚</span>
+                  </button>
+                  <div class="audio-player-bar__main">
+                    <div class="audio-player-bar__meta">
+                      <span class="audio-player-bar__title" id="audio-player-title"></span>
+                      <span class="audio-player-bar__time" id="audio-player-time">0:00 / 0:00</span>
+                    </div>
+                    <input type="range" class="audio-player-bar__seek" id="audio-player-seek" min="0" max="100" step="0.1" value="0" aria-label="Seek track position" />
+                  </div>
+                </div>
                 <ul class="audio-list" id="audio-list" aria-label="Track list">
                 </ul>
                 <p class="audio-list__err body-text" id="audio-list-err" hidden></p>
               </div>
               <figure class="expand-panel-row__thumb expand-panel-row__thumb--stacked" aria-hidden="true">
-                <img src="assets/cover-art-1.png" width="350" height="467" alt="" loading="lazy" />
+                <picture>
+                  <source srcset="assets/cover-art-1.jpg" type="image/jpeg" />
+                  <img src="assets/cover-art-1.jpg" width="345" height="462" alt="" loading="lazy" />
+                </picture>
               </figure>
             </div>
           </div>
