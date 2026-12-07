@@ -1,6 +1,8 @@
-const CACHE_VERSION = "jpm-v1";
+const CACHE_VERSION = "jpm-v2";
 const APP_SHELL_CACHE = CACHE_VERSION + "-shell";
 const DATA_CACHE = CACHE_VERSION + "-data";
+const SHOWS_SHEET_HOST = "docs.google.com";
+const SHOWS_SHEET_PATH_PART = "/spreadsheets/d/1B2N8QeAJ2UybbRtp4qDIs39AWeCJ4PE5ghIBjBM3mfU/";
 
 const APP_SHELL_URLS = [
   "./",
@@ -48,6 +50,23 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
+
+  // Network-first for the live Google Sheet CSV so shows stay fresh online and work offline.
+  if (url.hostname === SHOWS_SHEET_HOST && url.pathname.indexOf(SHOWS_SHEET_PATH_PART) === 0) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(DATA_CACHE).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   // Let MP3 streaming / byte-range requests go directly to the network.

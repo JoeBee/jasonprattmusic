@@ -12,7 +12,6 @@ index.html          Main page
 css/site.css        Styles
 js/main.js          Navigation, collapsibles, JSON loaders, media players
 data/
-  shows.json        Tour dates (filtered by visible + future dates)
   links.json        YouTube performance videos
   audio-files.json  MP3 filenames for the audio list
 assets/
@@ -45,16 +44,17 @@ Open [http://localhost:8080](http://localhost:8080).
 2. For new audio, add the `.mp3` under `assets/audio-files/` and add the exact filename to `data/audio-files.json`.
 3. Preview locally, then commit and deploy.
 
-### `data/shows.json`
+### Upcoming shows (Google Sheet)
 
-Each show object can include:
+Upcoming live dates are loaded live from the public Google Sheet (`1B2N8QeAJ2UybbRtp4qDIs39AWeCJ4PE5ghIBjBM3mfU`) via CSV export. Each row can include:
 
-| Field | Purpose |
-|-------|---------|
+| Column | Purpose |
+|--------|---------|
 | `displayDate` | `M/D/YYYY` (used for sorting, filtering, and display) |
-| `venue`, `city`, `comments` | Display text |
-| `visible` | `"TRUE"` to show (case-insensitive) |
-| `website`, `map` | Optional `https://` links |
+| `time`, `venue`, `city`, `comments` | Display text |
+| `makeRed (Default:FALSE)` | `"TRUE"` to render `displayDate`, `time`, and `comments` in red (defaults to `FALSE` when blank) |
+| `visible (Default:TRUE)` | `"FALSE"` to hide a row (defaults to `TRUE` when blank) |
+| `address`, `website`, `map` | Optional venue address and `https://` links |
 
 Past dates and `visible` ≠ `"TRUE"` entries are hidden automatically.
 
@@ -111,7 +111,7 @@ The codebase follows static-site best practices:
 - **Performance:** hero image preloaded; YouTube embeds and iframes load on demand; parallax uses scroll events (not a perpetual animation loop).
 - **SEO:** canonical URL, Open Graph / Twitter meta, local keywords (Boston, Chelmsford, MA), JSON-LD `MusicGroup` + dynamic `MusicEvent` data from shows, `sitemap.xml`, and `robots.txt`.
 - **Security:** external links use `rel="noopener noreferrer"`; only http(s) off-site links open in a new tab.
-- **Data:** tour dates use `displayDate` in `shows.json`; duplicate date/venue rows are ignored at render time.
+- **Data:** tour dates load live from the Google Sheet using `displayDate`; duplicate date/venue rows are ignored at render time.
 
 ## Checklist before deploy
 

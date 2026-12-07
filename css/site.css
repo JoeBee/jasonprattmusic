@@ -1377,6 +1377,8 @@ img[src*="cover-art-1."] {
   color: #5a3d52;
 }
 
+.show-list__row--red .show-list__date,
+.show-list__row--red .show-list__note,
 .show-list__row--locals .show-list__date,
 .show-list__row--locals .show-list__note {
   color: #c41e3a;

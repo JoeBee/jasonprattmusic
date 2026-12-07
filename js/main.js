@@ -241,7 +241,115 @@
     });
   }
 
-  /** Populate upcoming shows from a JSON file, rendered chronologically. */
+  const SHOWS_SHEET_ID = "1B2N8QeAJ2UybbRtp4qDIs39AWeCJ4PE5ghIBjBM3mfU";
+  const SHOWS_SHEET_CSV_URL =
+    "https://docs.google.com/spreadsheets/d/" +
+    SHOWS_SHEET_ID +
+    "/gviz/tq?tqx=out:csv";
+
+  /** RFC 4180 CSV parser supporting quoted fields, escaped quotes, and embedded newlines. */
+  function parseCsv(text) {
+    const rows = [];
+    let row = [];
+    let field = "";
+    let inQuotes = false;
+    const src = String(text || "").replace(/^\uFEFF/, "");
+
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (src[i + 1] === '"') {
+            field += '"';
+            i += 1;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(field);
+        field = "";
+      } else if (ch === "\r" || ch === "\n") {
+        if (ch === "\r" && src[i + 1] === "\n") {
+          i += 1;
+        }
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = "";
+      } else {
+        field += ch;
+      }
+    }
+
+    if (field.length > 0 || row.length > 0) {
+      row.push(field);
+      rows.push(row);
+    }
+
+    return rows;
+  }
+
+  /** Map spreadsheet header cells (e.g. "visible\n(Default:TRUE)") to canonical show keys. */
+  function normalizeShowHeader(rawHeader) {
+    const base = String(rawHeader || "")
+      .split(/[\r\n(]/)[0]
+      .trim()
+      .toLowerCase();
+    const map = {
+      displaydate: "displayDate",
+      time: "time",
+      venue: "venue",
+      city: "city",
+      comments: "comments",
+      makered: "makeRed",
+      visible: "visible",
+      address: "address",
+      map: "map",
+      website: "website",
+    };
+    return map[base] || "";
+  }
+
+  /** Fetch shows from the public Google Sheet as an array of show objects. */
+  async function fetchShowsFromSheet() {
+    const response = await fetch(SHOWS_SHEET_CSV_URL, { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error("Failed to load shows spreadsheet");
+    }
+    const csvText = await response.text();
+    const rows = parseCsv(csvText);
+    if (rows.length < 2) return [];
+
+    const headers = rows[0].map(normalizeShowHeader);
+    const shows = [];
+
+    for (let r = 1; r < rows.length; r++) {
+      const cells = rows[r];
+      const show = {};
+      let hasData = false;
+
+      for (let c = 0; c < headers.length; c++) {
+        const key = headers[c];
+        if (!key) continue;
+        const val = String(cells[c] || "").trim();
+        show[key] = val;
+        if (val) hasData = true;
+      }
+
+      if (hasData) {
+        shows.push(show);
+      }
+    }
+
+    return shows;
+  }
+
+  /** Populate upcoming shows from the Google Sheet, rendered chronologically. */
   async function loadShows() {
     const showList = document.getElementById("show-list");
     if (!showList) return;
@@ -250,12 +358,23 @@
     today.setHours(0, 0, 0, 0);
 
     function parseShowDate(show) {
-      const parts = String(show.displayDate || "").split("/");
-      if (parts.length !== 3) return null;
+      const raw = String(show.displayDate || "").trim();
+      if (!raw) return null;
 
-      const month = Number(parts[0]);
-      const day = Number(parts[1]);
-      const year = Number(parts[2]);
+      let year, month, day;
+      const isoMatch = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(raw);
+      if (isoMatch) {
+        year = Number(isoMatch[1]);
+        month = Number(isoMatch[2]);
+        day = Number(isoMatch[3]);
+      } else {
+        const parts = raw.split("/");
+        if (parts.length !== 3) return null;
+        month = Number(parts[0]);
+        day = Number(parts[1]);
+        year = Number(parts[2]);
+      }
+
       const date = new Date(year, month - 1, day);
 
       if (
@@ -323,13 +442,16 @@
     const SHOW_ICON_MAP =
       "M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z";
 
-    function isAppearingWithTheLocals(show) {
-      const needle = "appearing with the locals";
-      const fields = [show.comments, show.venue, show.city, show.time, show.displayDate];
-      return fields.some(function (value) {
-        const text = decodeHtmlEntities(String(value || "")).toLowerCase();
-        return text.indexOf(needle) !== -1;
-      });
+    function isShowVisible(show) {
+      const raw = String(show.visible == null ? "" : show.visible).trim().toLowerCase();
+      if (!raw) return true;
+      return raw === "true";
+    }
+
+    function shouldMakeRed(show) {
+      const raw = String(show.makeRed == null ? "" : show.makeRed).trim().toLowerCase();
+      if (!raw) return false;
+      return raw === "true";
     }
 
     function formatShowDateLabel(show) {
@@ -410,8 +532,8 @@
 
         const row = document.createElement("li");
         row.className = "show-list__row";
-        if (isAppearingWithTheLocals(show)) {
-          row.classList.add("show-list__row--locals");
+        if (shouldMakeRed(show)) {
+          row.classList.add("show-list__row--red");
         }
         if (show.dateKey) row.setAttribute("data-show-date", show.dateKey);
 
@@ -477,7 +599,7 @@
     }
 
     try {
-      const shows = await fetchJson("data/shows.json");
+      const shows = await fetchShowsFromSheet();
 
       if (!Array.isArray(shows) || shows.length === 0) {
         renderShowList([]);
@@ -485,9 +607,7 @@
       }
 
       const visibleShows = shows
-        .filter(function (show) {
-          return String(show.visible || "").toLowerCase() === "true";
-        })
+        .filter(isShowVisible)
         .map(function (show) {
           const parsedDate = parseShowDate(show);
           const normalized = Object.assign({}, show, {
