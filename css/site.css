@@ -199,7 +199,7 @@ video {
 
 .page-hero {
   line-height: 0;
-  background: #0a0a0a;
+  background: #000;
   overflow: hidden;
   position: fixed;
   top: 0;
@@ -227,10 +227,8 @@ video {
   min-height: 100%;
   max-width: 100%;
   display: block;
-  object-fit: cover;
-  object-position: center top;
-  /* Nudge down on load so the top edge of the asset stays in view under cover crop. */
-  transform: translateY(35px);
+  object-fit: contain;
+  object-position: center center;
 }
 
 /* Below hero at load; scrolls over the banner while it lags upward (transparent intro). */
@@ -326,8 +324,7 @@ main {
 
   .page-hero__img {
     height: 100%;
-    object-position: center top;
-    transform: translateY(35px);
+    object-position: center center;
   }
 }
 

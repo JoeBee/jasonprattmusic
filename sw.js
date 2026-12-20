@@ -1,4 +1,4 @@
-const CACHE_VERSION = "jpm-v2";
+const CACHE_VERSION = "jpm-v3";
 const APP_SHELL_CACHE = CACHE_VERSION + "-shell";
 const DATA_CACHE = CACHE_VERSION + "-data";
 const SHOWS_SHEET_HOST = "docs.google.com";
